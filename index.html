@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI小说创作助手 - 5智能体协作平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <div class="logo">
+                <h1>AI小说创作助手</h1>
+                <span class="subtitle">5智能体协作平台</span>
+            </div>
+            <div class="header-controls">
+                <div class="api-config">
+                    <input type="text" id="api-key" placeholder="输入智谱AI API密钥" class="api-key-input">
+                    <button id="save-api-key" class="btn btn-primary">保存密钥</button>
+                </div>
+                <div class="status-indicator">
+                    <span id="api-status" class="status-dot"></span>
+                    <span>API状态</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧智能体面板 -->
+            <aside class="agents-panel">
+                <h2>智能体选择</h2>
+                <div class="agents-grid">
+                    <div class="agent-card" data-agent="world">
+                        <div class="agent-icon world-icon">🌍</div>
+                        <h3>世界观生成</h3>
+                        <p>输入一句话，生成完整世界观</p>
+                    </div>
+                    <div class="agent-card" data-agent="characters">
+                        <div class="agent-icon character-icon">👥</div>
+                        <h3>角色库生成</h3>
+                        <p>基于背景生成角色库和关系网</p>
+                    </div>
+                    <div class="agent-card" data-agent="outline">
+                        <div class="agent-icon outline-icon">📋</div>
+                        <h3>大纲生成</h3>
+                        <p>生成小说完整大纲</p>
+                    </div>
+                    <div class="agent-card" data-agent="chapters">
+                        <div class="agent-icon chapter-icon">📖</div>
+                        <h3>章节生成</h3>
+                        <p>逐章生成小说内容</p>
+                    </div>
+                    <div class="agent-card" data-agent="polish">
+                        <div class="agent-icon polish-icon">✨</div>
+                        <h3>润色工具</h3>
+                        <p>优化文本质量</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 右侧对话区域 -->
+            <main class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <h2>对话历史</h2>
+                        <span id="current-session-name" class="session-name"></span>
+                    </div>
+                    <div class="chat-controls">
+                        <button id="new-session" class="btn btn-secondary">新建会话</button>
+                        <button id="save-session" class="btn btn-secondary">保存会话</button>
+                        <button id="load-sessions" class="btn btn-secondary">加载会话</button>
+                        <button id="clear-chat" class="btn btn-secondary">清空对话</button>
+                        <button id="export-chat" class="btn btn-secondary">导出对话</button>
+                    </div>
+                </div>
+                
+                <!-- 会话列表模态框 -->
+                <div id="sessions-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>会话列表</h3>
+                            <button id="close-sessions-modal" class="btn btn-secondary">关闭</button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="sessions-list" class="sessions-list">
+                                <!-- 会话列表将在这里动态添加 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="message-history" class="message-history">
+                    <!-- 消息将在这里动态添加 -->
+                </div>
+                
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <textarea id="user-input" placeholder="输入消息或使用@智能体调用（例如：@世界观智能 科幻世界）" class="user-input"></textarea>
+                        <div class="input-actions">
+                            <button id="send-message" class="btn btn-primary send-btn">发送</button>
+                        </div>
+                    </div>
+                    <div class="input-hints">
+                        <span>提示：使用@世界观智能、@角色智能、@大纲智能、@章节智能、@润色智能调用对应功能</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 底部状态栏 -->
+        <footer class="footer">
+            <div class="footer-info">
+                <span>使用智谱AI开放平台提供服务</span>
+                <span>© 2026 AI小说创作助手</span>
+            </div>
+            <div class="footer-controls">
+                <button id="theme-toggle" class="btn btn-secondary">切换主题</button>
+                <button id="help-button" class="btn btn-secondary">使用帮助</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 下载模态框 -->
+    <div id="download-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>下载文档</h3>
+                <button id="close-modal" class="btn btn-secondary">关闭</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="document-title" placeholder="文档标题" class="form-input">
+                <div class="download-options">
+                    <button id="download-docx" class="btn btn-primary">下载为DOCX</button>
+                    <button id="copy-text" class="btn btn-secondary">复制文本</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

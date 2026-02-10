@@ -1,0 +1,57 @@
+# 依赖包
+node_modules/
+
+# 构建输出
+dist/
+build/
+
+# 压缩文件
+*.zip
+*.rar
+*.7z
+
+# 临时文件
+nginx-temp/
+
+# 日志文件
+*.log
+
+# 环境配置文件
+.env
+.env.local
+.env.*.local
+
+# IDE配置文件
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 操作系统文件
+Thumbs.db
+.DS_Store
+
+# 绿色版应用目录
+AI小说创作助手/
+
+# 说明文件
+创建绿色版压缩包说明.txt
+
+# 测试文件
+coverage/
+.nyc_output/
+
+# 缓存文件
+.cache/
+.parcel-cache/
+.next/
+out/
+build/
+
+# 其他
+*.tmp
+*.temp
+*.swp

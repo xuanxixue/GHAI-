@@ -1,0 +1,55 @@
+{
+  "name": "ai-novel-assistant",
+  "version": "1.0.0",
+  "description": "AI小说创作助手 - 5智能体协作平台",
+  "main": "main.js",
+  "scripts": {
+    "start": "npx http-server -p 3000 -o",
+    "dev": "npx http-server -p 3000 -o",
+    "electron": "electron .",
+    "build": "electron-builder",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ai",
+    "novel",
+    "writing",
+    "assistant",
+    "zhipu",
+    "chat",
+    "electron",
+    "desktop"
+  ],
+  "author": "AINovelAssistant",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+  },
+  "build": {
+    "appId": "com.ainovel.assistant",
+    "productName": "AI小说创作助手",
+    "copyright": "Copyright © 2026 AINovelAssistant",
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "AI小说创作助手.exe"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "script.js",
+      "main.js",
+      "build/"
+    ]
+  }
+}
